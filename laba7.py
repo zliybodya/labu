@@ -1,5 +1,5 @@
 class wseDliaLaby():
-    def __init__(self, filename=None, number=None) -> None:
+    def __init__(self, filename:str|None = None, number:list[float] | None = None) -> None:
         self.filename = filename
         self.number = number
     def read_number(self):

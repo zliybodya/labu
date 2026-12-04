@@ -1,19 +1,3 @@
-"""
-спочатку я маю прочитати ту таблицю
-також спочатку треба реалізувати перевірку
-треба вміти показати всі дані на екран і виписати скіки є поганих рядків
-то тре буде лічильник у перевірках добавити якийсь але я думаю його всетаки краще реалізуваьи у відображені
-треба добавляти нові рядочки
-тре зробити пошук по категоріях
-тре видаляти по id
-тре статистику
-тре що тре докупити
-зберешри до репорта
-статискику тре
-"""
-
-
-
 class laba8:
     def __init__(self, filename:str) -> None:
         self.filename = filename
@@ -21,28 +5,40 @@ class laba8:
         self.bad_rows = 0
         self.idlist = []
         self.read()
+        self.main()
+    def main(self):
+        a = -1
+        print(
+            "1. Show all records\n2. Add record\n3. Search by category\n4. Delete record by id\n5. Statistics\n6. <назва особливої операції варіанта>\n7. Save report to report.txt\n0. Save and exit1")
 
-        a = int(input("1. Show all records\n2. Add record\n3. Search by category\n4. Delete record by id\n5. Statistics\n6. <назва особливої операції варіанта>\n7. Save report to report.txt\n0. Save and exit"))
         while True:
-            if a == 1:
-                self.pokazaty()
-                a = -1
-            if a == 2:
+
+            if a == -1:
+                a = int(input())
+            elif a == 2:
                 self.addrow()
                 a = -1
-            if a == 3:
-                self.search_by_cat()
-                a = -1
-            if a == 4:
+            elif a == 4:
                 self.removerow()
                 a = -1
-            if a == 5:
+            elif self.data == []:
+                print("No data found in the file.")
+                a = -1
+            elif a == 1:
+                self.pokazaty()
+                a = -1
+
+            elif a == 3:
+                self.search_by_cat()
+                a = -1
+
+            elif a == 5:
                 self.pokazaty_stat()
                 a = -1
-            if a == 7:
+            elif a == 7:
                 self.report()
                 a = -1
-            if a == 0:
+            elif a == 0:
                 break
     def read(self) -> None:
         self.bad_rows = 0
@@ -80,11 +76,11 @@ class laba8:
 
     def pokazaty(self):
         self.read()
-        print("Поганих прядків:", self.bad_rows)
+        print("Поганих рядків:", self.bad_rows)
         print("\n".join(str(row) for row in self.data))
     def addrow(self):
         while True:
-            a = input("впишіть будь ласка новий товар через кому без пробілів:")
+            a = input("впишіть будь ласка новий товар через кому без пробілів у форматі id,name,category,quantity,price:")
             a = a.split(",")
             try:
                 a = [int(a[0]), a[1], a[2], int(a[3]), float(a[4])]
@@ -100,7 +96,7 @@ class laba8:
 
     def removerow(self):
         try:
-            a = int(input("шо се хоч видалити:"))
+            a = int(input("шо видалити:"))
         except ValueError:
             print("id має бути числом")
             return

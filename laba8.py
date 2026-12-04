@@ -15,6 +15,9 @@ class laba8:
 
             if a == -1:
                 a = int(input())
+            elif a == 6:
+                self.idk()
+                a = -1
             elif a == 2:
                 self.addrow()
                 a = -1
@@ -40,6 +43,13 @@ class laba8:
                 a = -1
             elif a == 0:
                 break
+    def idk(self):
+        a = 0
+        for i in self.data:
+            if i[3] < 10:
+                print(f"{i[0]}, {i[1]} need {10-i[3]}")
+                a += i[4] * (10-i[3])
+        print(f"Total cost: {a}")
     def read(self) -> None:
         self.bad_rows = 0
         with open(self.filename, 'r') as file:
